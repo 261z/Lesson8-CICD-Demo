@@ -18,7 +18,7 @@ ENV PYTHONPATH /flask-app/src
 RUN pip install -r /flask-app/requirements.txt --no-cache-dir
 
 # Allow port 80 to be accessed (Flask app)
-EXPOSE 80
+EXPOSE 90
 
 # Start the Flask app using gunicorn
-CMD ["gunicorn", "--bind=0.0.0.0:80", "src.app:app"]
+CMD ["gunicorn", "--bind=0.0.0.0:90", "src.app:app"]
