@@ -5,7 +5,7 @@ on:
     branches: [ "main" ]
 
 env:
-  IMAGE_NAME: munahgpt/lesson8-cicd-demo   # Format: <dockerhub_account>/<repo>
+  IMAGE_NAME: munahgpt/lesson8-cicd-demo # Format: <dockerhub_account>/<repo>
   IMAGE_TAG: ${{ github.sha }}
 
 jobs:
@@ -56,3 +56,4 @@ jobs:
           ssh remote_host "docker ps -q | xargs -r docker stop"  # stops any running container
           ssh remote_host "docker pull ${IMAGE_NAME}"
           ssh remote_host "docker run -d -p 80:80 ${IMAGE_NAME}:latest"
+    
